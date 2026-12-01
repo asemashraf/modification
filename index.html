@@ -301,6 +301,42 @@ header #fs:hover{background:rgba(255,255,255,.12);color:#fff}
 .sp-go:hover{filter:brightness(1.12)}
 @keyframes spgo{from{opacity:0;transform:translate(-50%,22px) scale(.92)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
 #splash.rs,#splash.rs *{animation:none!important}
+
+/* ===== v4 : الاسم العسكري تحت الكورة ===== */
+#mil{flex:none;position:relative;z-index:2;width:100%;display:flex;justify-content:center;align-items:center;min-height:clamp(124px,21vh,190px);pointer-events:none}
+.mil-in{position:relative;width:min(96%,980px);padding:clamp(10px,1.6vh,18px) clamp(14px,3vw,40px);display:flex;flex-direction:column;align-items:center;gap:clamp(5px,1vh,10px);text-align:center}
+.mil-in::before{content:"";position:absolute;inset:-18% -6%;z-index:-1;background:radial-gradient(ellipse at center,rgba(8,6,4,.72),rgba(8,6,4,0) 72%);opacity:0;transition:opacity 1s}.show .mil-in::before{opacity:1}
+.mstars{display:flex;gap:10px;color:var(--gold2);font-size:clamp(10px,1.1vw,15px);text-shadow:0 0 12px rgba(230,191,94,.8)}
+.mstars span{opacity:0;transform:scale(0) rotate(-90deg)}
+.show .mstars span{animation:mstar .5s calc(.05s + var(--s,0)*.1s) cubic-bezier(.2,.9,.3,1.5) forwards}
+.show .mstars span:nth-child(2){--s:1}.show .mstars span:nth-child(3){--s:2}
+@keyframes mstar{to{opacity:1;transform:none}}
+.m1{font-family:'Reem Kufi','Cairo',serif;font-weight:700;font-size:clamp(20px,3.5vw,52px);line-height:1.35;color:var(--ivory)}
+.m1 span{display:inline-block;opacity:0;margin:0 .12em}
+.show .m1 span{animation:mslam .75s calc(.3s + var(--i)*.2s) cubic-bezier(.15,.9,.3,1.15) forwards}
+@keyframes mslam{0%{opacity:0;transform:translateY(-38px) scale(1.8);filter:blur(12px);text-shadow:0 0 40px #ffd24a}55%{opacity:1;transform:scale(.96);filter:blur(0);text-shadow:0 0 30px rgba(255,210,74,.9)}100%{opacity:1;transform:none;filter:blur(0);text-shadow:0 0 18px rgba(230,191,94,.35),0 3px 14px #000}}
+.m2{display:flex;align-items:center;gap:clamp(8px,1.6vw,20px)}
+.plate{position:relative;padding:clamp(4px,.8vh,8px) clamp(18px,3vw,44px);background:linear-gradient(90deg,rgba(74,92,44,0),rgba(74,92,44,.6) 30%,rgba(74,92,44,.6) 70%,rgba(74,92,44,0)),rgba(0,0,0,.28);border-top:1.5px solid var(--gold);border-bottom:1.5px solid var(--gold);clip-path:inset(0 0 0 100%)}
+.show .plate{animation:mplate 1s 1.55s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes mplate{to{clip-path:inset(0 0 0 0)}}
+.plate b{font-family:'Cairo',sans-serif;font-weight:800;font-size:clamp(15px,2.1vw,30px);color:var(--gold2);text-shadow:0 0 18px rgba(201,161,59,.5)}
+.chev{width:clamp(18px,2.2vw,30px);height:auto;fill:none;stroke:var(--gold2);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+.chev.cr{transform:translateX(60px)}.chev.cl{transform:translateX(-60px)}
+.show .chev{animation:mchev .8s 1.9s cubic-bezier(.2,.9,.3,1.1) forwards,mglow 2.4s 2.8s ease-in-out infinite}
+@keyframes mchev{to{opacity:1;transform:none}}
+@keyframes mglow{50%{filter:drop-shadow(0 0 8px rgba(255,214,110,.95))}}
+.mstripe{height:5px;width:0;border-radius:2px;background:repeating-linear-gradient(115deg,var(--gold) 0 8px,#2c371b 8px 16px);box-shadow:0 0 12px rgba(201,161,59,.35)}
+.show .mstripe{animation:mstr 1.1s 2.2s cubic-bezier(.2,.8,.2,1) forwards,mmarch 1.1s linear infinite}
+@keyframes mstr{to{width:min(92%,640px)}}
+@keyframes mmarch{to{background-position:22px 0}}
+.mb{position:absolute;width:clamp(14px,1.8vw,24px);height:clamp(14px,1.8vw,24px);border:0 solid var(--gold);opacity:0}
+.mb.tl{top:0;right:0;border-top-width:2px;border-right-width:2px}.mb.tr{top:0;left:0;border-top-width:2px;border-left-width:2px}
+.mb.bl{bottom:0;right:0;border-bottom-width:2px;border-right-width:2px}.mb.br{bottom:0;left:0;border-bottom-width:2px;border-left-width:2px}
+.show .mb{animation:mbin .7s .05s cubic-bezier(.2,.9,.3,1.1) forwards}
+@keyframes mbin{from{opacity:0;transform:scale(2.6)}to{opacity:.9;transform:none}}
+.mscan{position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold2),transparent);box-shadow:0 0 18px 4px rgba(230,191,94,.65);opacity:0}
+.show .mscan{animation:mscan 5.5s .1s ease-in-out infinite}
+@keyframes mscan{0%{top:0;opacity:0}5%{opacity:1}30%{top:100%;opacity:1}33%,100%{top:100%;opacity:0}}
 </style>
 </head>
 <body>
@@ -330,6 +366,15 @@ header #fs:hover{background:rgba(255,255,255,.12);color:#fff}
     <div class="el" data-k="plan"><img alt=""></div>
     <div class="el" data-k="justice"><img alt=""></div>
   </div>
+  <div id="mil">
+  <div class="mil-in">
+    <i class="mb tl"></i><i class="mb tr"></i><i class="mb bl"></i><i class="mb br"></i><i class="mscan"></i>
+    <div class="mstars"><span>★</span><span>★</span><span>★</span></div>
+    <div class="m1"><span style="--i:0">الهيئة</span> <span style="--i:1">الهندسية</span> <span style="--i:2">للقوات</span> <span style="--i:3">المسلحة</span> <span style="--i:4">المصرية</span></div>
+    <div class="m2"><svg class="chev cr" viewBox="0 0 28 34"><path d="M3 11L14 3l11 8M3 20l11-8 11 8M3 29l11-8 11 8"/></svg><div class="plate"><b>إدارة المساحة العسكرية</b></div><svg class="chev cl" viewBox="0 0 28 34"><path d="M3 11L14 3l11 8M3 20l11-8 11 8M3 29l11-8 11 8"/></svg></div>
+    <div class="mstripe"></div>
+  </div>
+</div>
   <footer class="foot"><div class="orn"><i></i><b>◆</b><i></i></div><div class="c1">© 2026 &nbsp;جميع الحقوق محفوظة</div><div class="c2">قسم التعديلات <em>•</em> المركز التكنولوجي للرفع المساحي</div></footer>
 </section></div>
 
@@ -411,7 +456,7 @@ window.startHero=function(){};
    if(T===null){grp.rotation.y+=SPIN0*dt}
    else{const e=t-T,I=window.INTRO,up=Math.pow(clamp(e/1100),2),down=easeIO(clamp((e-(I.total-1700))/1700)),
       w=SPIN0+(SPIN1-SPIN0)*up*(1-.97*down)*(1+.16*Math.sin(e/210)),g=clamp(e/1200)*(1-clamp((e-(I.total-1800))/1500));
-     grp.rotation.y+=w*dt;
+     grp.rotation.y+=w*(1-down)*dt;if(down>0){const base=-Math.atan2(P.x,P.z),k=Math.round((grp.rotation.y-base)/(2*Math.PI));grp.rotation.y+=(base+k*2*Math.PI-grp.rotation.y)*Math.min(1,down*.09)}
      // ميلان المحور + ترنّح أثناء الزلزال
      grp.rotation.x=.25+.16*g*Math.sin(e/175);grp.rotation.z=.08*g*Math.sin(e/260+1);
      mat.emissive.setRGB(g*(.14+.1*Math.abs(Math.sin(e/130))),g*.035,0);halo.scale.setScalar(1+g*(.08+.05*Math.sin(e/90)));
@@ -419,7 +464,7 @@ window.startHero=function(){};
      if(!shot&&e>=I.emerge){shot=true;shocks.t=t}
      if(shot)shocks.forEach((m,i)=>{const q=(t-shocks.t-i*260)/1200;if(q>0&&q<1){m.scale.setScalar(1+q*.85);m.material.opacity=.7*(1-q)}else m.material.opacity=0});
      // هزة أرضية: تتصاعد قبل الانفجار وتبلغ ذروتها عند ظهور اللوجوهات ثم تخمد
-     const u=Math.min(innerWidth,innerHeight),PK=u*.0075,amp=((e>=I.emerge?Math.pow(Math.max(0,1-(e-I.emerge)/1500),1.6):0)+Math.min(1,e/I.emerge)*.1)*PK,env=Math.min(1,amp/PK);
+     const u=Math.min(innerWidth,innerHeight),PK=u*.0075,amp=((e>=I.emerge?Math.pow(Math.max(0,1-(e-I.emerge)/1500),1.6):0)+(e<I.emerge?e/I.emerge*.1:0))*PK,env=Math.min(1,amp/PK);
      if(amp>.08){const tt=e/1000;hero.style.transition='none';hero.style.transform='translate('+(amp*(Math.sin(tt*70)+(Math.random()-.5)*.5)).toFixed(2)+'px,'+(amp*(Math.cos(tt*58)+(Math.random()-.5)*.5)).toFixed(2)+'px) rotate('+(amp*.03*Math.sin(tt*47)).toFixed(3)+'deg) scale('+(1.012+.02*env).toFixed(3)+')'}
      else{hero.style.transform='';hero.style.transition=''}
      if(e>=I.total&&!fin){fin=true;hero.style.transform='';hero.style.transition='';done&&done()}}
@@ -428,7 +473,7 @@ window.startHero=function(){};
 })();
 
 /* ---------- ظهور اللوجوهات الأربعة من قلب الكرة ---------- */
-window.INTRO={emerge:900,total:7000};
+window.INTRO={emerge:900,total:6300};
 (function(){
  const hero=$('hero'),box=$('emerge'),flare=$('flare');
  const SRC={tech:LOGOS.tech,eae:LOGOS.eae,plan:LOGOS.plan,justice:LOGOS.justice},els={};
@@ -437,7 +482,7 @@ window.INTRO={emerge:900,total:7000};
  const E0=INTRO.emerge,STAG=320,EMD=1000,W=1.55,ROW0=E0+(1.5*Math.PI/W)*1000,ROWD=1000;
  const cl=x=>Math.min(1,Math.max(0,x)),out3=x=>1-Math.pow(1-x,3),ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,back=x=>{const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
  let raf=0,T0=0,g=null;
- function geom(w){const hr=$('hero').getBoundingClientRect(),r=w.getBoundingClientRect(),vw=hr.width,vh=hr.height,cx=r.left-hr.left+r.width/2,cy0=r.top-hr.top+r.height/2,cy=vh/2,R0=(r.height/2)/(.3249*3.6*Math.max(1,.9/(r.width/r.height)));
+ function geom(w){const hr=$('hero').getBoundingClientRect(),r=w.getBoundingClientRect(),vw=hr.width,vh=hr.height,cx=r.left-hr.left+r.width/2,cy0=r.top-hr.top+r.height/2,cy=cy0,R0=(r.height/2)/(.3249*3.6*Math.max(1,.9/(r.width/r.height)));
    const ls0=Math.max(54,Math.min(vw*.17,vh*.17,148)),half=vw/2-8;let sg=1,ls=ls0,lay='h';
    const lsH=(half-R0)/2.28;
    if(lsH>=64)ls=Math.min(ls0,lsH);
@@ -500,7 +545,8 @@ function crumbs(){if(state.v===0){$('crumbs').innerHTML='';return}if(state.v>=4)
  const c=[];c.push('الشركات');if(state.co!=null)c.push('<b>'+DATA[state.co].name+'</b>');if(state.od!=null)c.push('<b dir="ltr">'+(DATA[state.co].orders[state.od].no)+'</b>');$('crumbs').innerHTML=c.join(' ‹ ')}
 window.exploring=false;
 window.startExplore=()=>{if(window.exploring)return;window.exploring=true;state.co=null;state.od=null;lastC=null;if(map){map.remove();map=null}clearDual();show(1);hdrFit();window.splashHide&&splashHide();
- setTimeout(()=>{const fin=()=>$('hero').classList.add('out');if(window.playIntro)playIntro(fin);else fin()},650)};
+ setTimeout(()=>{const fin=()=>$('mil').classList.add('show');if(window.playIntro)playIntro(fin);else fin()},650)};
+{const _rg=window.resetGlobe;window.resetGlobe=()=>{$('mil').classList.remove('show');_rg&&_rg()}}
 $('home').onclick=()=>{if(map){map.remove();map=null}clearDual();window.resetGlobe&&resetGlobe();$('hero').classList.remove('out');window.exploring=false;hdrFit();window.splashShow&&splashShow()};
 /* ---------- مسارات الهيدر ---------- */
 function navMark(n){const k=n<=3?'co':'cmp';document.querySelectorAll('#hnav button').forEach(b=>b.classList.toggle('on',b.dataset.go===k))}
