@@ -254,8 +254,6 @@ header .brand img{height:64px;width:64px;border-radius:0;background:none;padding
 .partners img{height:46px;width:46px;border-radius:50%;background:#fff;padding:2px;object-fit:contain;box-shadow:0 0 0 1.5px var(--gold);transition:transform .3s,box-shadow .3s}
 .partners img:hover{transform:translateY(-2px) scale(1.12);box-shadow:0 0 0 2px var(--gold2),0 6px 18px rgba(201,161,59,.45)}
 header .hbtn{border-radius:999px;padding:8px 20px;font-weight:700;font-size:15px;margin-inline-start:10px;white-space:nowrap}
-header #home{background:linear-gradient(135deg,var(--gold2),var(--gold) 60%,var(--gold3));color:var(--ink);border-color:transparent}
-header #home:hover{filter:brightness(1.1);color:var(--ink)}
 header #fs{border-color:rgba(246,236,210,.75);color:#fff}
 header #fs:hover{background:rgba(255,255,255,.12);color:#fff}
 .crumbs{flex:none;padding:6px 24px;background:rgba(21,19,17,.9);border-bottom:1px solid rgba(201,161,59,.22);font-size:clamp(13px,1.2vw,17px);color:#c8baa0;z-index:4}
@@ -264,22 +262,25 @@ header #fs:hover{background:rgba(255,255,255,.12);color:#fff}
 /* ===== v2 : ظهور اللوجوهات الأربعة من قلب الكرة ===== */
 #emerge{position:absolute;inset:0;pointer-events:none}
 #emerge .el{position:absolute;left:0;top:0;width:var(--ls,90px);height:var(--ls,90px);margin:calc(var(--ls,90px)/-2) 0 0 calc(var(--ls,90px)/-2);opacity:0;will-change:transform,opacity;z-index:0}
-#emerge .el img{display:block;width:100%;height:100%;border-radius:50%;background:#fff;padding:calc(var(--ls,90px)*.045);object-fit:contain;box-shadow:0 0 0 3px var(--gold),0 0 30px rgba(230,191,94,.7)}
-#emerge .el.mv img{box-shadow:0 0 0 3px var(--gold2),0 0 46px 8px rgba(255,214,110,.9)}
-#emerge .el.row img{animation:elp 2.2s ease-in-out infinite}
-@keyframes elp{50%{box-shadow:0 0 0 3px var(--gold2),0 0 44px 6px rgba(255,214,110,.9)}}
-#flare{position:absolute;left:0;top:0;border-radius:50%;opacity:0;z-index:3;mix-blend-mode:screen;background:radial-gradient(circle,rgba(255,244,200,.95),rgba(230,191,94,.55) 32%,rgba(230,191,94,0) 68%)}
+#emerge .el img{display:block;width:100%;height:100%;border-radius:50%;background:#fff;padding:calc(var(--ls,90px)*.045);object-fit:contain;box-shadow:0 0 0 3px var(--gold),0 0 16px rgba(230,191,94,.5)}
+#flare{display:none}
 #hero.playing .logos{opacity:0;transition:opacity .5s}
 /* ===== نقطة الموقع (تفضل ظاهرة وبتنبض) + العربية ===== */
 .tgt{position:relative;width:44px;height:44px}
 .tgt b{position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff8d84,#e0261c 55%,#8f0f09);border:2.5px solid #fff;box-shadow:0 0 14px 3px rgba(255,60,45,.9);animation:tcore 1.3s ease-in-out infinite}
 .tgt i{position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px;border-radius:50%;border:2px solid rgba(255,72,56,.95);background:rgba(255,72,56,.28);animation:tring 2.1s ease-out infinite;opacity:0}
 .tgt i.t2{animation-delay:.7s}.tgt i.t3{animation-delay:1.4s}
+.tgt.ok b{background:radial-gradient(circle at 35% 30%,#a6f3cb,#1fa768 55%,#0b5a38);box-shadow:0 0 14px 3px rgba(62,207,142,.9)}
+.tgt.ok i{border-color:rgba(62,207,142,.95);background:rgba(62,207,142,.25)}
+.leaflet-tooltip.mtip{background:rgba(21,19,17,.94);border:1.5px solid var(--gold);color:#fff;font:700 13px/1.6 'Cairo',sans-serif;border-radius:8px;padding:4px 10px;box-shadow:0 4px 14px rgba(0,0,0,.55);white-space:nowrap;text-align:center}
+.leaflet-tooltip.mtip::before{display:none}
+.leaflet-tooltip.mtip.ok{border-color:var(--ok)}.leaflet-tooltip.mtip.ok b{color:var(--ok)}
+.leaflet-tooltip.mtip.bad{border-color:#ff4a3d}.leaflet-tooltip.mtip.bad b{color:#ff8a7e}
+.rdot{width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#ff9a8e 45%,#e0261c);border:2px solid #fff;box-shadow:0 0 14px 4px rgba(255,80,60,.85)}
+.dist{position:absolute;z-index:1200;bottom:10px;left:50%;transform:translateX(-50%);background:rgba(21,19,17,.92);border:1.5px solid #ff4a3d;color:#fff;border-radius:30px;padding:5px 18px;font-weight:800;font-size:clamp(13px,1.2vw,17px);opacity:0;transition:opacity .6s;pointer-events:none;white-space:nowrap}
+.dist.on{opacity:1}.dist b{color:#ff8a7e}
 @keyframes tring{0%{transform:scale(.6);opacity:.95}100%{transform:scale(3.1);opacity:0}}
 @keyframes tcore{50%{transform:scale(1.22)}}
-.car{width:30px;height:60px;transform-origin:50% 50%;will-change:transform;filter:drop-shadow(0 3px 6px rgba(0,0,0,.6));position:relative}
-.car svg{display:block;position:relative;z-index:1}
-.car .beam{position:absolute;left:50%;top:-34px;width:46px;height:44px;margin-left:-23px;background:linear-gradient(0deg,rgba(255,244,190,.55),rgba(255,244,190,0));clip-path:polygon(32% 100%,68% 100%,100% 0,0 0);filter:blur(2px)}
 .pin{width:26px;height:26px;border-radius:50% 50% 50% 0;background:var(--red);transform:rotate(-45deg);border:3px solid #fff;box-shadow:0 0 0 0 rgba(179,38,46,.7);animation:pp 1.8s infinite}
 @media(max-width:700px){
  header{flex-wrap:wrap;padding:6px 10px;min-height:0;gap:4px}
@@ -307,14 +308,14 @@ header #fs:hover{background:rgba(255,255,255,.12);color:#fff}
 .mil-in{position:relative;width:min(96%,980px);padding:clamp(10px,1.6vh,18px) clamp(14px,3vw,40px);display:flex;flex-direction:column;align-items:center;gap:clamp(5px,1vh,10px);text-align:center}
 .mil-in::before{content:"";position:absolute;inset:-18% -6%;z-index:-1;background:radial-gradient(ellipse at center,rgba(8,6,4,.72),rgba(8,6,4,0) 72%);opacity:0;transition:opacity 1s}.show .mil-in::before{opacity:1}
 .mstars{display:flex;gap:10px;color:var(--gold2);font-size:clamp(10px,1.1vw,15px);text-shadow:0 0 12px rgba(230,191,94,.8)}
-.mstars span{opacity:0;transform:scale(0) rotate(-90deg)}
-.show .mstars span{animation:mstar .5s calc(.05s + var(--s,0)*.1s) cubic-bezier(.2,.9,.3,1.5) forwards}
-.show .mstars span:nth-child(2){--s:1}.show .mstars span:nth-child(3){--s:2}
+.mstars{align-items:center}.mstars>*{opacity:0;transform:scale(0) rotate(-90deg)}
+.show .mstars>*{animation:mstar .5s calc(.05s + var(--s,0)*.1s) cubic-bezier(.2,.9,.3,1.5) forwards}
+.eagle{width:clamp(46px,5.4vw,80px);height:auto;filter:drop-shadow(0 0 8px rgba(230,191,94,.55))}
 @keyframes mstar{to{opacity:1;transform:none}}
 .m1{font-family:'Reem Kufi','Cairo',serif;font-weight:700;font-size:clamp(20px,3.5vw,52px);line-height:1.35;color:var(--ivory)}
-.m1 span{display:inline-block;opacity:0;margin:0 .12em}
+.m1 span{display:inline-block;opacity:0;margin:0 .12em;text-shadow:0 2px 12px rgba(0,0,0,.8)}
 .show .m1 span{animation:mslam .75s calc(.3s + var(--i)*.2s) cubic-bezier(.15,.9,.3,1.15) forwards}
-@keyframes mslam{0%{opacity:0;transform:translateY(-38px) scale(1.8);filter:blur(12px);text-shadow:0 0 40px #ffd24a}55%{opacity:1;transform:scale(.96);filter:blur(0);text-shadow:0 0 30px rgba(255,210,74,.9)}100%{opacity:1;transform:none;filter:blur(0);text-shadow:0 0 18px rgba(230,191,94,.35),0 3px 14px #000}}
+@keyframes mslam{0%{opacity:0;transform:translateY(-30px) scale(1.5)}60%{opacity:1;transform:scale(.97)}100%{opacity:1;transform:none}}
 .m2{display:flex;align-items:center;gap:clamp(8px,1.6vw,20px)}
 .plate{position:relative;padding:clamp(4px,.8vh,8px) clamp(18px,3vw,44px);background:linear-gradient(90deg,rgba(74,92,44,0),rgba(74,92,44,.6) 30%,rgba(74,92,44,.6) 70%,rgba(74,92,44,0)),rgba(0,0,0,.28);border-top:1.5px solid var(--gold);border-bottom:1.5px solid var(--gold);clip-path:inset(0 0 0 100%)}
 .show .plate{animation:mplate 1s 1.55s cubic-bezier(.2,.8,.2,1) forwards}
@@ -369,7 +370,7 @@ header #fs:hover{background:rgba(255,255,255,.12);color:#fff}
   <div id="mil">
   <div class="mil-in">
     <i class="mb tl"></i><i class="mb tr"></i><i class="mb bl"></i><i class="mb br"></i><i class="mscan"></i>
-    <div class="mstars"><span>★</span><span>★</span><span>★</span></div>
+    <div class="mstars"><span style="--s:0">★</span><span style="--s:1">★</span><svg class="eagle" style="--s:2" viewBox="0 0 120 92" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="egg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3cf"/><stop offset=".45" stop-color="#e6bf5e"/><stop offset="1" stop-color="#8d6b1c"/></linearGradient></defs><g fill="url(#egg)" stroke="#2a1f08" stroke-width=".8" stroke-linejoin="round"><g id="ew"><path d="M50 31C38 22 20 14 4 7c4 6 6 10 8 15-4 0-6 0-9 0 6 6 11 9 15 12-4 1-8 2-11 3 7 5 15 9 22 11-3 2-6 3-9 4 10 5 22 5 33 2z"/><path fill="none" stroke-width=".7" d="M48 36C38 30 24 22 12 15M46 42C36 38 24 32 15 26M46 48C37 45 28 41 21 37"/></g><use href="#ew" transform="translate(120 0) scale(-1 1)"/><path d="M52 66L47 87l8-5 5 8 5-8 8 5-5-21z"/><path d="M52 27h16l5 18-6 25-7 6-7-6-6-25z"/><path fill="none" stroke-width=".7" d="M55 40h10M54 48h12M55 56h10M57 63h6"/><path d="M60 8c7 0 9 6 7 12l-3 5h-8c-3-3-4-8-2-12 1-3 3-5 6-5z"/><path d="M54 13c-6 0-10 2-12 8 3-1 6-1 8 1l4 1z"/></g><circle cx="58" cy="14" r="1.3" fill="#151311"/></svg><span style="--s:3">★</span><span style="--s:4">★</span></div>
     <div class="m1"><span style="--i:0">الهيئة</span> <span style="--i:1">الهندسية</span> <span style="--i:2">للقوات</span> <span style="--i:3">المسلحة</span> <span style="--i:4">المصرية</span></div>
     <div class="m2"><svg class="chev cr" viewBox="0 0 28 34"><path d="M3 11L14 3l11 8M3 20l11-8 11 8M3 29l11-8 11 8"/></svg><div class="plate"><b>إدارة المساحة العسكرية</b></div><svg class="chev cl" viewBox="0 0 28 34"><path d="M3 11L14 3l11 8M3 20l11-8 11 8M3 29l11-8 11 8"/></svg></div>
     <div class="mstripe"></div>
@@ -381,11 +382,11 @@ header #fs:hover{background:rgba(255,255,255,.12);color:#fff}
 <!-- ======== التطبيق ======== -->
 <div id="app">
   <header>
-    <button class="brand" id="brand" title="القائمة الرئيسية"><img id="hLogoTech" alt="شعار المركز التكنولوجي"><span class="bt"><b>المركز التكنولوجي</b><small>للتسجيل المساحي العقاري</small></span></button>
-    <nav class="hnav" id="hnav"><button data-go="co">أخطاء الشركات</button><i></i><button data-go="cmp">الشكاوى</button></nav>
+    <button class="brand" id="brand" title="الكرة الأرضية"><img id="hLogoTech" alt="شعار المركز التكنولوجي"><span class="bt"><b>المركز التكنولوجي</b><small>للتسجيل المساحي العقاري</small></span></button>
+    <nav class="hnav" id="hnav"><button data-go="home">الصفحة الرئيسية</button><i></i><button data-go="co">أخطاء الشركات</button><i></i><button data-go="cmp">الشكاوى</button></nav>
     <div class="hsp"></div>
     <div class="partners"><img id="hLogoEae" alt="الهيئة الهندسية للقوات المسلحة" title="الهيئة الهندسية للقوات المسلحة"><img id="hLogoPlan" alt="وزارة التخطيط والتنمية الاقتصادية" title="وزارة التخطيط والتنمية الاقتصادية"><img id="hLogoJust" alt="وزارة العدل" title="وزارة العدل"></div>
-    <button class="hbtn" id="home">🌍<span class="tx"> الصفحة الرئيسية</span></button><button class="hbtn" id="fs"><span class="tx">ملء الشاشة </span>⛶</button>
+    <button class="hbtn" id="fs"><span class="tx">ملء الشاشة </span>⛶</button>
   </header>
   <div class="crumbs" id="crumbs"></div>
   <main>
@@ -445,70 +446,58 @@ window.startHero=function(){};
  grp.rotation.y=-Math.atan2(P.x,P.z);grp.rotation.x=.25;
  let cw=0,ch=0;function size(){const w=wrap.clientWidth,h=wrap.clientHeight;if(!w||!h)return;cw=w;ch=h;ren.setSize(w,h,false);cam.aspect=w/h;cam.position.z=3.6*Math.max(1,.9/(w/h));cam.updateProjectionMatrix()}
  size();['resize','orientationchange','fullscreenchange'].forEach(e=>addEventListener(e,size));
- const hero=$('hero');
- const shocks=[0,1,2].map(()=>{const m=new THREE.Mesh(new THREE.RingGeometry(1,1.06,64),new THREE.MeshBasicMaterial({color:0xffd24a,transparent:true,opacity:0,side:THREE.DoubleSide}));scene.add(m);return m});
-   const clamp=x=>Math.min(1,Math.max(0,x)),easeIO=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+  const hero=$('hero');
+  const shocks=[0,1,2].map(()=>{const m=new THREE.Mesh(new THREE.RingGeometry(1,1.06,64),new THREE.MeshBasicMaterial({color:0xffd24a,transparent:true,opacity:0,side:THREE.DoubleSide}));scene.add(m);return m});
   let T=null,done=null,fin=false,shot=false,last=0;
-  const SPIN0=.21,SPIN1=7; // rad/s : لفّ هادئ ← لفّ سريع أثناء ظهور اللوجوهات
+  const SPIN0=.21,BASE=-Math.atan2(P.x,P.z); // لفّ هادئ ثابت طول الوقت (من غير تسريع)
   window.playIntro=cb=>{if(T!==null)return;done=cb;fin=shot=false;T=performance.now();hero.classList.add('playing');window.emergeStart&&emergeStart(wrap)};
-  window.resetGlobe=()=>{T=null;fin=shot=false;last=performance.now();cam.position.set(0,0,3.6);cam.fov=36;cam.updateProjectionMatrix();globe.position.set(0,0,0);globe.visible=true;pin.visible=true;grp.rotation.set(.25,-Math.atan2(P.x,P.z),0);mat.emissive.setRGB(0,0,0);mat.emissiveIntensity=1;mat.color.setRGB(1,1,1);mat.needsUpdate=true;halo.scale.setScalar(1);shocks.forEach(m=>{m.scale.setScalar(1);m.material.opacity=0});wrap.style.transition='none';wrap.style.transform='';wrap.offsetWidth;hero.classList.remove('playing');hero.style.transform='';hero.style.transition='';cam.position.x=0;cam.position.y=0;window.emergeReset&&emergeReset();size();ren.render(scene,cam)};
+  window.resetGlobe=()=>{T=null;fin=shot=false;last=performance.now();cam.position.set(0,0,3.6);cam.fov=36;cam.updateProjectionMatrix();globe.position.set(0,0,0);grp.position.set(0,0,0);globe.visible=true;pin.visible=true;grp.rotation.set(.25,BASE,0);mat.emissive.setRGB(0,0,0);mat.emissiveIntensity=1;mat.color.setRGB(1,1,1);mat.needsUpdate=true;halo.scale.setScalar(1);shocks.forEach(m=>{m.scale.setScalar(1);m.material.opacity=0});wrap.style.transition='none';wrap.style.transform='';wrap.offsetWidth;hero.classList.remove('playing');window.emergeReset&&emergeReset();size();ren.render(scene,cam)};
   (function loop(t){requestAnimationFrame(loop);if(hero.classList.contains('out'))return;if(wrap.clientWidth!==cw||wrap.clientHeight!==ch)size();const dt=Math.min(.05,Math.max(0,(t-last)/1000));last=t;
-   if(T===null){grp.rotation.y+=SPIN0*dt}
-   else{const e=t-T,I=window.INTRO,up=Math.pow(clamp(e/1100),2),down=easeIO(clamp((e-(I.total-1700))/1700)),
-      w=SPIN0+(SPIN1-SPIN0)*up*(1-.97*down)*(1+.16*Math.sin(e/210)),g=clamp(e/1200)*(1-clamp((e-(I.total-1800))/1500));
-     grp.rotation.y+=w*(1-down)*dt;if(down>0){const base=-Math.atan2(P.x,P.z),k=Math.round((grp.rotation.y-base)/(2*Math.PI));grp.rotation.y+=(base+k*2*Math.PI-grp.rotation.y)*Math.min(1,down*.09)}
-     // ميلان المحور + ترنّح أثناء الزلزال
-     grp.rotation.x=.25+.16*g*Math.sin(e/175);grp.rotation.z=.08*g*Math.sin(e/260+1);
+   grp.rotation.y+=SPIN0*dt;
+   if(T!==null){const e=t-T,I=window.INTRO,
+      // شدة الزلزال: تتصاعد قبل ظهور اللوجوهات وتبلغ ذروتها عندها ثم تخمد
+      g=e<I.emerge?e/I.emerge*.12:Math.pow(Math.max(0,1-(e-I.emerge)/1600),1.6);
+     // الزلزال على الكرة نفسها بس — الشاشة ثابتة تماماً
+     grp.position.set(.034*g*(Math.sin(e/23)+.5*Math.sin(e/11)),.03*g*Math.cos(e/17),0);
+     grp.rotation.x=.25+.05*g*Math.sin(e/37);grp.rotation.z=.04*g*Math.sin(e/29);
      mat.emissive.setRGB(g*(.14+.1*Math.abs(Math.sin(e/130))),g*.035,0);halo.scale.setScalar(1+g*(.08+.05*Math.sin(e/90)));
-     cam.position.x=Math.sin(e/37)*.006*g;cam.position.y=Math.cos(e/29)*.006*g;
      if(!shot&&e>=I.emerge){shot=true;shocks.t=t}
      if(shot)shocks.forEach((m,i)=>{const q=(t-shocks.t-i*260)/1200;if(q>0&&q<1){m.scale.setScalar(1+q*.85);m.material.opacity=.7*(1-q)}else m.material.opacity=0});
-     // هزة أرضية: تتصاعد قبل الانفجار وتبلغ ذروتها عند ظهور اللوجوهات ثم تخمد
-     const u=Math.min(innerWidth,innerHeight),PK=u*.0075,amp=((e>=I.emerge?Math.pow(Math.max(0,1-(e-I.emerge)/1500),1.6):0)+(e<I.emerge?e/I.emerge*.1:0))*PK,env=Math.min(1,amp/PK);
-     if(amp>.08){const tt=e/1000;hero.style.transition='none';hero.style.transform='translate('+(amp*(Math.sin(tt*70)+(Math.random()-.5)*.5)).toFixed(2)+'px,'+(amp*(Math.cos(tt*58)+(Math.random()-.5)*.5)).toFixed(2)+'px) rotate('+(amp*.03*Math.sin(tt*47)).toFixed(3)+'deg) scale('+(1.012+.02*env).toFixed(3)+')'}
-     else{hero.style.transform='';hero.style.transition=''}
-     if(e>=I.total&&!fin){fin=true;hero.style.transform='';hero.style.transition='';done&&done()}}
-  rings.forEach((r,i)=>{const k=((t/1600)+i*.5)%1;r.scale.setScalar(1+k*5);r.material.opacity=1-k});
-  bulb.scale.setScalar(1+.25*Math.sin(t/260));ren.render(scene,cam)})(0);
+     if(e>=I.total&&!fin){fin=true;done&&done()}}
+   rings.forEach((r,i)=>{const k=((t/1600)+i*.5)%1;r.scale.setScalar(1+k*5);r.material.opacity=1-k});
+   bulb.scale.setScalar(1+.25*Math.sin(t/260));ren.render(scene,cam)})(0);
 })();
 
 /* ---------- ظهور اللوجوهات الأربعة من قلب الكرة ---------- */
-window.INTRO={emerge:900,total:6300};
+window.INTRO={emerge:700,total:2800};
 (function(){
- const hero=$('hero'),box=$('emerge'),flare=$('flare');
- const SRC={tech:LOGOS.tech,eae:LOGOS.eae,plan:LOGOS.plan,justice:LOGOS.justice},els={};
- box.querySelectorAll('.el').forEach(e=>{els[e.dataset.k]=e;e.querySelector('img').src=SRC[e.dataset.k]});
- const SEQ=['tech','eae','plan','justice']; // ترتيب الظهور — الاستقرار النهائي: tech و eae يمين الكرة، plan و justice شمالها
- const E0=INTRO.emerge,STAG=320,EMD=1000,W=1.55,ROW0=E0+(1.5*Math.PI/W)*1000,ROWD=1000;
- const cl=x=>Math.min(1,Math.max(0,x)),out3=x=>1-Math.pow(1-x,3),ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,back=x=>{const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
- let raf=0,T0=0,g=null;
- function geom(w){const hr=$('hero').getBoundingClientRect(),r=w.getBoundingClientRect(),vw=hr.width,vh=hr.height,cx=r.left-hr.left+r.width/2,cy0=r.top-hr.top+r.height/2,cy=cy0,R0=(r.height/2)/(.3249*3.6*Math.max(1,.9/(r.width/r.height)));
-   const ls0=Math.max(54,Math.min(vw*.17,vh*.17,148)),half=vw/2-8;let sg=1,ls=ls0,lay='h';
-   const lsH=(half-R0)/2.28;
-   if(lsH>=64)ls=Math.min(ls0,lsH);
-   else{lay='v';const lt=Math.min(ls0,76);sg=Math.min(1,Math.max(.42,(half-1.18*lt)/R0));ls=Math.min(lt,(half-R0*sg)/1.18)}
-   const R=R0*sg,inn=R+.68*ls,fin={};
-   if(lay==='h'){fin.eae={x:cx+inn,y:cy};fin.tech={x:cx+inn+1.12*ls,y:cy};fin.plan={x:cx-inn,y:cy};fin.justice={x:cx-inn-1.12*ls,y:cy}}
-   else{const o=.62*ls;fin.tech={x:cx+inn,y:cy-o};fin.eae={x:cx+inn,y:cy+o};fin.plan={x:cx-inn,y:cy-o};fin.justice={x:cx-inn,y:cy+o}}
-   const rx0=Math.min(R*1.7,vw/2-ls*.62);
-   return{cx,cy,dy:cy-cy0,R,sg,ls,fin,rx:rx0,ry:Math.max(R*.42,ls*.45)}}
- window.emergeReset=()=>{cancelAnimationFrame(raf);const gw=$('globeWrap');gw.style.transition='none';gw.style.transform='';Object.values(els).forEach(e=>{e.style.opacity=0;e.style.transform='';e.classList.remove('row','mv')});flare.style.opacity=0};
- window.emergeStart=w=>{emergeReset();g=geom(w);w.offsetWidth;w.style.transition='transform .85s cubic-bezier(.65,0,.3,1)';w.style.transform='translateY('+g.dy.toFixed(1)+'px) scale('+g.sg.toFixed(3)+')';box.style.setProperty('--ls',g.ls+'px');flare.style.width=flare.style.height=g.R*2.3+'px';flare.style.margin=(-g.R*1.15)+'px 0 0 '+(-g.R*1.15)+'px';T0=performance.now();raf=requestAnimationFrame(tick)};
- function tick(now){raf=requestAnimationFrame(tick);const t=now-T0;let fi=0,fs=.3;
-  SEQ.forEach((k,i)=>{const el=els[k],te=E0+STAG*i;if(t<te){el.style.opacity=0;return}
-   const p=cl((t-te)/EMD),a=i*Math.PI/2+W*(t-E0)/1000,sn=Math.sin(a),ox=g.cx+g.rx*Math.cos(a),oy=g.cy+g.ry*sn,ds=.74+.34*(sn+1)/2;
-   let x,y,sc,rot=0,z,op=1;
-   if(p<1){const dx=ox-g.cx,dy=oy-g.cy,len=Math.hypot(dx,dy)||1,k2=out3(p),bend=Math.sin(Math.PI*p)*g.rx*.32*(i%2?1:-1);
-    x=g.cx+dx*k2+(-dy/len)*bend;y=g.cy+dy*k2+(dx/len)*bend;sc=ds*back(p);rot=-(1-k2)*540;op=cl(p*4);z=3}
-   else{x=ox;y=oy;sc=ds;z=sn>0?2:0}
-   const q=cl((t-ROW0)/ROWD);
-   if(q>0){const e=ease(q),f=g.fin[k];x+=(f.x-x)*e;y+=(f.y-y)*e;sc+=(1-sc)*e;z=2}
-   const τ=t-te;if(τ>=0&&τ<800){const f=1-τ/800;if(f>fi){fi=f;fs=.3+2*out3(τ/800)}}
-   el.style.opacity=op;el.style.zIndex=z;el.style.transform='translate3d('+x.toFixed(1)+'px,'+y.toFixed(1)+'px,0) scale('+sc.toFixed(3)+') rotate('+rot.toFixed(1)+'deg)';
-   el.classList.toggle('mv',p<1);el.classList.toggle('row',q>=1)});
-  flare.style.opacity=(fi*.9).toFixed(3);flare.style.transform='translate3d('+g.cx+'px,'+g.cy+'px,0) scale('+fs.toFixed(3)+')';
-  if(t>INTRO.total+1500)cancelAnimationFrame(raf)}
- if(!window.playIntro){window.playIntro=cb=>{hero.classList.add('playing');emergeStart($('globeWrap'));setTimeout(cb,INTRO.total)};window.resetGlobe=()=>{hero.classList.remove('playing');emergeReset()}}
+  const hero=$('hero'),box=$('emerge');
+  const SRC={tech:LOGOS.tech,eae:LOGOS.eae,plan:LOGOS.plan,justice:LOGOS.justice},els={};
+  box.querySelectorAll('.el').forEach(e=>{els[e.dataset.k]=e;e.querySelector('img').src=SRC[e.dataset.k]});
+  const SEQ=['tech','eae','plan','justice']; // الاستقرار النهائي: tech و eae يمين الكرة، plan و justice شمالها
+  const E0=INTRO.emerge,STAG=230,EMD=900;
+  let g=null;
+  function geom(w){const hr=$('hero').getBoundingClientRect(),r=w.getBoundingClientRect(),vw=hr.width,vh=hr.height,cx=r.left-hr.left+r.width/2,cy0=r.top-hr.top+r.height/2,cy=cy0,R0=(r.height/2)/(.3249*3.6*Math.max(1,.9/(r.width/r.height)));
+    const ls0=Math.max(54,Math.min(vw*.17,vh*.17,148)),half=vw/2-8;let sg=1,ls=ls0,lay='h';
+    const lsH=(half-R0)/2.28;
+    if(lsH>=64)ls=Math.min(ls0,lsH);
+    else{lay='v';const lt=Math.min(ls0,76);sg=Math.min(1,Math.max(.42,(half-1.18*lt)/R0));ls=Math.min(lt,(half-R0*sg)/1.18)}
+    const R=R0*sg,inn=R+.68*ls,fin={};
+    if(lay==='h'){fin.eae={x:cx+inn,y:cy};fin.tech={x:cx+inn+1.12*ls,y:cy};fin.plan={x:cx-inn,y:cy};fin.justice={x:cx-inn-1.12*ls,y:cy}}
+    else{const o=.62*ls;fin.tech={x:cx+inn,y:cy-o};fin.eae={x:cx+inn,y:cy+o};fin.plan={x:cx-inn,y:cy-o};fin.justice={x:cx-inn,y:cy+o}}
+    return{cx,cy,dy:cy-cy0,R,sg,ls,fin}}
+  window.emergeReset=()=>{const gw=$('globeWrap');gw.style.transition='none';gw.style.transform='';Object.values(els).forEach(e=>{e.style.transition='none';e.style.opacity=0;e.style.transform=''})};
+  window.emergeStart=w=>{emergeReset();g=geom(w);w.offsetWidth;
+    w.style.transition='transform .85s cubic-bezier(.65,0,.3,1)';w.style.transform='translateY('+g.dy.toFixed(1)+'px) scale('+g.sg.toFixed(3)+')';
+    box.style.setProperty('--ls',g.ls+'px');
+    // البداية: كل اللوجوهات في مركز الكرة (ورا الكرة) صغيرة وشفافة
+    SEQ.forEach(k=>{const el=els[k];el.style.transform='translate3d('+g.cx.toFixed(1)+'px,'+g.cy.toFixed(1)+'px,0) scale(.15)';el.style.opacity=0});
+    box.offsetWidth;
+    // النهاية: تطلع واحد ورا التاني لمكانها بترانزيشن CSS خفيف (transform + opacity بس)
+    SEQ.forEach((k,i)=>{const el=els[k],f=g.fin[k],d=(E0+STAG*i)+'ms';
+      el.style.transition='transform '+EMD+'ms cubic-bezier(.2,.9,.3,1.12) '+d+',opacity .4s ease '+d;
+      el.style.opacity=1;el.style.transform='translate3d('+f.x.toFixed(1)+'px,'+f.y.toFixed(1)+'px,0) scale(1)'})};
+  if(!window.playIntro){window.playIntro=cb=>{hero.classList.add('playing');emergeStart($('globeWrap'));setTimeout(cb,INTRO.total)};window.resetGlobe=()=>{hero.classList.remove('playing');emergeReset()}}
 })();
 
 
@@ -528,7 +517,7 @@ window.INTRO={emerge:900,total:6300};
    const al=.25+.5*Math.abs(Math.sin(t*.9+p.a));cx.fillStyle='rgba(230,191,94,'+al.toFixed(2)+')';cx.beginPath();cx.arc(p.x*W,p.y*H,p.s*dpr,0,6.28);cx.fill()})}
  raf=requestAnimationFrame(draw);
  // الصفحة بتفضل مكانها لحد ما المستخدم يدوس "استكشف المنظومة"
- window.splashHide=()=>{sp.classList.add('out');setTimeout(()=>{if(sp.classList.contains('out')){cancelAnimationFrame(raf);sp.style.display='none'}},1300)};
+ window.splashHide=()=>{sp.classList.add('out');cancelAnimationFrame(raf);setTimeout(()=>{if(sp.classList.contains('out')){cancelAnimationFrame(raf);sp.style.display='none'}},1300)};
  window.splashShow=()=>{sp.style.display='';sp.classList.add('rs');void sp.offsetWidth;sp.classList.remove('rs');cancelAnimationFrame(raf);t0=performance.now();raf=requestAnimationFrame(draw);void sp.offsetWidth;sp.classList.remove('out')};
  $('spGo').addEventListener('click',()=>window.startExplore&&startExplore());
 })();
@@ -544,17 +533,25 @@ function show(n){views.forEach((id,i)=>{const e=$(id);if(!e)return;e.classList.t
 function crumbs(){if(state.v===0){$('crumbs').innerHTML='';return}if(state.v>=4){const c=['الرئيسية','<b>شكاوي الطلبات المطبوعة حديثاً</b>'];if(state.v===5)c.push('<b>شكوى '+(cS+1)+'</b>');$('crumbs').innerHTML=c.join(' ‹ ');return}
  const c=[];c.push('الشركات');if(state.co!=null)c.push('<b>'+DATA[state.co].name+'</b>');if(state.od!=null)c.push('<b dir="ltr">'+(DATA[state.co].orders[state.od].no)+'</b>');$('crumbs').innerHTML=c.join(' ‹ ')}
 window.exploring=false;
-window.startExplore=()=>{if(window.exploring)return;window.exploring=true;state.co=null;state.od=null;lastC=null;if(map){map.remove();map=null}clearDual();show(1);hdrFit();window.splashHide&&splashHide();
+window.startExplore=()=>{if(window.exploring)return;window.exploring=true;state.co=null;state.od=null;lastC=null;if(map){map.remove();map=null}clearDual();show(1);document.querySelectorAll('#hnav button').forEach(b=>b.classList.remove('on'));hdrFit();window.splashHide&&splashHide();
  setTimeout(()=>{const fin=()=>$('mil').classList.add('show');if(window.playIntro)playIntro(fin);else fin()},650)};
 {const _rg=window.resetGlobe;window.resetGlobe=()=>{$('mil').classList.remove('show');_rg&&_rg()}}
-$('home').onclick=()=>{if(map){map.remove();map=null}clearDual();window.resetGlobe&&resetGlobe();$('hero').classList.remove('out');window.exploring=false;hdrFit();window.splashShow&&splashShow()};
+/* الصفحة الرئيسية (زرار الهيدر) → الصفحة السوداء الافتتاحية زي ما كانت */
+function goHome(){if(map){map.remove();map=null}clearDual();window.resetGlobe&&resetGlobe();$('hero').classList.remove('out');window.exploring=false;hdrFit();window.splashShow&&splashShow()}
+/* اللوجو اللي على اليمين → صفحة الكورة الأرضية في أي وقت */
+function showGlobe(){
+ const h=$('hero');if(window.exploring&&!h.classList.contains('out'))return;
+ if(map){map.remove();map=null}clearDual();lastC=null;state.co=null;state.od=null;
+ window.resetGlobe&&resetGlobe();h.classList.remove('out');window.exploring=true;
+ document.querySelectorAll('#hnav button').forEach(b=>b.classList.remove('on'));$('crumbs').innerHTML='';hdrFit();
+ setTimeout(()=>{const fin=()=>$('mil').classList.add('show');if(window.playIntro)playIntro(fin);else fin()},250)}
 /* ---------- مسارات الهيدر ---------- */
 function navMark(n){const k=n<=3?'co':'cmp';document.querySelectorAll('#hnav button').forEach(b=>b.classList.toggle('on',b.dataset.go===k))}
-function navGo(k){if(!$('hero').classList.contains('out')){window.resetGlobe&&resetGlobe();$('hero').classList.add('out')}window.exploring=true;if(map){map.remove();map=null}clearDual();lastC=null;state.co=null;state.od=null;if(k==='co')show(1);else openCmp()}
-document.querySelectorAll('#hnav button').forEach(b=>b.onclick=()=>navGo(b.dataset.go));$('brand').onclick=()=>navGo('co');
+function navGo(k){if(k==='home'){goHome();return}if(!$('hero').classList.contains('out')){window.resetGlobe&&resetGlobe();$('hero').classList.add('out')}window.exploring=true;if(map){map.remove();map=null}clearDual();lastC=null;state.co=null;state.od=null;if(k==='co')show(1);else openCmp()}
+document.querySelectorAll('#hnav button').forEach(b=>b.onclick=()=>navGo(b.dataset.go));$('brand').onclick=showGlobe;
 
 $('fs').onclick=()=>{try{const pr=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();pr&&pr.catch&&pr.catch(()=>{})}catch(e){}};
-$('b2').onclick=()=>{state.co=null;show(1)};$('b3').onclick=()=>{lastC=null;state.od=null;show(2);if(map){map.remove();map=null}};
+$('b2').onclick=()=>{state.co=null;show(1)};$('b3').onclick=()=>{lastC=null;state.od=null;show(2);if(map){map.remove();map=null}clearDual()};
 addEventListener('keydown',e=>{if($('lb').classList.contains('on')){if(e.key==='Escape')closeLb();return}
  if($('gal').classList.contains('on')){if(e.key==='Escape')closeGal();return}
  if(state.v===5){if(e.key==='ArrowLeft'){cgo(1);return}if(e.key==='ArrowRight'){cgo(-1);return}}
@@ -582,7 +579,7 @@ function openOd(j,dir){clearDual();state.od=j;const L=DATA[state.co].orders,o=L[
    ${o.area?`<tr><td><span class="l">المحافظة</span>${o.gov}</td><td colspan="2"><span class="l">الجهة (القسم / المركز)</span>${o.area}</td></tr>`:''}<tr><td colspan="3" class="ed"><span class="l">التعديل</span>${o.edit||'—'}</td></tr></table>${o.attach?`<button class="gbtn" id="gbtn">📋 محضر الإرشاد (${o.attach.length} صور)</button>`:''}</div>
    <div class="panel cmp" style="grid-column:1;grid-row:2">${fig(o.first.img,'النسخة الأولى','b1',o.first.date)}${fig(o.second.img,'النسخة الثانية','b2',o.second.date)}</div>
    <div class="panel mapp"><div class="cap"><span>${o.coord?'📍 '+o.coord[0].toFixed(6)+' , '+o.coord[1].toFixed(6):''}</span></div>${o.coord?'<div id="map"></div>':'<div class="nocoord">لا توجد إحداثيات مطبوعة في الشهادة</div>'}</div></div>`;
-  if(o.coord){const pc=lastC;lastC=o.coord;flyT=setTimeout(()=>flyMap(o.coord,pc),650)}else lastC=null;
+  if(o.coord){lastC=o.coord;flyT=setTimeout(()=>flyMap(o.coord),650)}else lastC=null;
  }
  d.querySelectorAll('.fig').forEach(f=>{f.onclick=()=>openLb(IMG[f.dataset.src]);magnify(f)});
  const gb=$('gbtn');if(gb)gb.onclick=()=>openGal(o.attach);if(o.dual)renderDual(o);
@@ -590,15 +587,45 @@ function openOd(j,dir){clearDual();state.od=j;const L=DATA[state.co].orders,o=L[
 let dm=[],dualT=0,flyT=0;
 function clearDual(){clearTimeout(dualT);clearTimeout(flyT);dm.forEach(m=>{try{m.remove()}catch(e){}});dm=[]}
 function renderDual(o){const p=document.querySelector('#detail .mapp');if(!p)return;p.classList.add('dual');
- const why='تم استبدال بيانات محضر الإرشاد ببيانات محضر آخر، مما أدى إلى عدم تطابقها مع بيانات الطلب.';
- p.innerHTML=o.dual.map((x,i)=>`<div class="dm"><div class="cap">📍 إحداثيات ${x.lab} <span>${x.coord[0].toFixed(8)} , ${x.coord[1].toFixed(8)}</span></div><div class="mw"><div id="dmap${i}"></div><div class="ovl"><b>⚠ المشكلة:</b> ${why}<br><i>${x.lab} (${x.date})</i> — اسم مقدم الطلب في الشهادة: <b>${x.name}</b></div></div></div>`).join('');
- if(!window.L)return;clearTimeout(dualT);dualT=setTimeout(()=>{o.dual.forEach((x,i)=>{const host=document.getElementById('dmap'+i);if(!host)return;
-   const m=L.map(host,{zoomControl:true,attributionControl:false,zoomSnap:.5,maxZoom:21}).setView([26.8,30],5);
-    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:21,maxNativeZoom:19}).addTo(m);
-   L.marker(x.coord,{icon:TGT(),interactive:false}).addTo(m);
-    const live=()=>dm.indexOf(m)>-1&&document.body.contains(m.getContainer());
-m.invalidateSize();dm.push(m);
-   setTimeout(()=>{if(!live())return;try{m.flyTo(x.coord,FZ,{duration:3.4})}catch(e){}},350)})},650)}
+  const A=o.dual[0],B=o.dual[1];
+  const why='تم استبدال بيانات محضر الإرشاد ببيانات محضر آخر، مما أدى إلى عدم تطابقها مع بيانات الطلب.';
+  const f=c=>c[0].toFixed(7)+' , '+c[1].toFixed(7);
+  p.innerHTML=`<div class="cap"><span style="color:#7be3b2">✔ المفروض: ${f(A.coord)}</span><span style="color:#ff8a7e">✖ أصبح: ${f(B.coord)}</span></div><div class="dm"><div class="mw"><div id="dmap0"></div><div class="ovl"><b>⚠ المشكلة:</b> ${why}<br><i>المفروض (${A.lab} ${A.date})</i>: ${A.name} ← <i>أصبح (${B.lab} ${B.date})</i>: ${B.name}</div><div class="dist" id="dist"></div></div></div>`;
+  if(!window.L)return;clearTimeout(dualT);
+  dualT=setTimeout(()=>{const host=document.getElementById('dmap0');if(!host)return;
+    const M=L.map(host,{zoomControl:true,attributionControl:false,zoomSnap:.5,maxZoom:21}).setView([26.8,30],5);
+    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:21,maxNativeZoom:19}).addTo(M);
+    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',{maxZoom:21,maxNativeZoom:19,opacity:.8}).addTo(M);
+    M.invalidateSize();dm.push(M);const tok=++RT;
+    const live=()=>tok===RT&&dm.indexOf(M)>-1&&document.body.contains(M.getContainer());
+    const guard=fn=>(...a)=>{if(!live())return;try{fn(...a)}catch(e){}};
+    const a=L.latLng(A.coord),b=L.latLng(B.coord);
+    // 1) زوم عادي على الموقع اللي كان المفروض يكون فيه
+    L.marker(a,{icon:TGT('ok'),interactive:false}).addTo(M).bindTooltip('<b>✔ كان المفروض هنا</b><br>'+A.name,{permanent:true,direction:'top',offset:[0,-22],className:'mtip ok'});
+    const rp=roadPts(a,b); // نجهّز المسار أثناء الزوم
+    setTimeout(guard(()=>{M.flyTo(a,FZ,{duration:3.2})}),350);
+    // 2) نبعد عشان يبان الموقعين، ثم المسار يشتغل ويوضح الخطأ
+    setTimeout(guard(()=>{M.flyToBounds(L.latLngBounds([a,b]),{padding:[90,90],maxZoom:16,duration:1.4})}),350+3200+700);
+    setTimeout(guard(()=>{rp.then(guard(pts=>{
+      const n=pts.length,cum=[0];for(let i=1;i<n;i++)cum.push(cum[i-1]+pts[i-1].distanceTo(pts[i]));
+      const total=cum[n-1]||1,dur=Math.min(4200,Math.max(2200,1500+total/1000*600));
+      L.polyline(pts,{color:'#fff',weight:2,opacity:.55,dashArray:'3 9',interactive:false}).addTo(M);
+      const glow=L.polyline([pts[0]],{color:'#ff4a3d',weight:11,opacity:.28,lineCap:'round',lineJoin:'round',interactive:false}).addTo(M),
+            line=L.polyline([pts[0]],{color:'#ff4a3d',weight:4,opacity:1,lineCap:'round',lineJoin:'round',interactive:false}).addTo(M),
+            head=L.marker(a,{icon:L.divIcon({className:'',html:'<div class="rdot"></div>',iconSize:[16,16],iconAnchor:[8,8]}),interactive:false,zIndexOffset:900}).addTo(M);
+      const t0=performance.now(),ez=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
+      (function step(now){if(!live())return;
+        try{const p=Math.min(1,(now-t0)/dur),d=ez(p)*total;let lo=0,hi=n-1;while(hi-lo>1){const m=(lo+hi)>>1;if(cum[m]<=d)lo=m;else hi=m}
+          const seg0=cum[hi]-cum[lo]||1,r=Math.min(1,Math.max(0,(d-cum[lo])/seg0)),pa=pts[lo],pb=pts[hi],cur=p>=1?pts[n-1]:L.latLng(pa.lat+(pb.lat-pa.lat)*r,pa.lng+(pb.lng-pa.lng)*r),seg=pts.slice(0,lo+1).concat([cur]);
+          glow.setLatLngs(seg);line.setLatLngs(seg);head.setLatLng(cur);
+          if(p<1){requestAnimationFrame(step);return}
+        }catch(e){}
+        // 3) وصل للمكان الغلط: ندي علامة حمرا + المسافة، والمسار يفضل ظاهر
+        M.removeLayer(head);
+        L.marker(b,{icon:TGT(),interactive:false}).addTo(M).bindTooltip('<b>✖ بقى هنا</b><br>'+B.name,{permanent:true,direction:'bottom',offset:[0,22],className:'mtip bad'});
+        const D=a.distanceTo(b),dd=document.getElementById('dist');
+        if(dd){dd.innerHTML='المسافة بين الموقعين ≈ <b>'+(D>=1000?(D/1000).toFixed(2)+' كم':Math.round(D)+' م')+'</b>';dd.classList.add('on')}
+      })(t0)}))}),350+3200+700+1500)},650)}
 function openGal(a){$('gg').innerHTML=a.map(s=>`<div class="fig" data-src="${s}"><img src="${IMG[s]}" alt=""></div>`).join('');$('gg').querySelectorAll('.fig').forEach(f=>f.onclick=()=>openLb(IMG[f.dataset.src]));$('gal').classList.add('on')}
 function closeGal(){$('gal').classList.remove('on')}$('galx').onclick=closeGal;
 /* ---------- الشكاوى ---------- */
@@ -643,43 +670,16 @@ function roadPts(A,B){const ac=window.AbortController?new AbortController():null
  .catch(()=>{clearTimeout(tm);return arcPts(A,B)})}
 /* ---------- أيقونات الموقع والعربية ---------- */
 const FZ=18; // زوم الوصول النهائي (زوّد/قلّل الرقم حسب توفر صور القمر الصناعي)
-const TGT=()=>L.divIcon({className:'',html:'<div class="tgt"><i></i><i class="t2"></i><i class="t3"></i><b></b></div>',iconSize:[44,44],iconAnchor:[22,22]});
-const CAR_SVG='<svg viewBox="0 0 40 80" width="30" height="60" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="cb" x1="0" x2="1"><stop offset="0" stop-color="#b8861f"/><stop offset=".5" stop-color="#f4d77a"/><stop offset="1" stop-color="#b8861f"/></linearGradient></defs><ellipse cx="20" cy="42" rx="19" ry="38" fill="rgba(0,0,0,.45)"/><rect x="3" y="14" width="5" height="12" rx="2.5" fill="#111"/><rect x="32" y="14" width="5" height="12" rx="2.5" fill="#111"/><rect x="3" y="54" width="5" height="12" rx="2.5" fill="#111"/><rect x="32" y="54" width="5" height="12" rx="2.5" fill="#111"/><path d="M20 3C9 3 6 11 6 20v40c0 9 3 17 14 17s14-8 14-17V20C34 11 31 3 20 3z" fill="url(#cb)" stroke="#6e4f0f" stroke-width="1.2"/><path d="M11 24c0-5 3-8 9-8s9 3 9 8l-1.5 7h-15z" fill="#10141c" stroke="#2a3342" stroke-width=".8"/><rect x="11.5" y="33" width="17" height="17" rx="3" fill="#e9c35a" stroke="#8d6b1c" stroke-width=".8"/><path d="M12 53h16l1.5 6c0 3-3 5-9.500 5s-9.500-2-9.500-5z" fill="#10141c" stroke="#2a3342" stroke-width=".8"/><path d="M20 5v14M20 33v17" stroke="#fff3cf" stroke-width=".7" opacity=".55"/><ellipse cx="10.500" cy="6.500" rx="3.200" ry="1.900" fill="#fffbe0"/><ellipse cx="29.500" cy="6.500" rx="3.200" ry="1.900" fill="#fffbe0"/><rect x="9" y="73" width="6" height="2.200" rx="1" fill="#ff3b3b"/><rect x="25" y="73" width="6" height="2.200" rx="1" fill="#ff3b3b"/></svg>';
-const CARI=()=>L.divIcon({className:'',html:'<div class="car"><div class="beam"></div>'+CAR_SVG+'</div>',iconSize:[30,60],iconAnchor:[15,30]});
-function flyMap(c,from){if(!window.L||!document.getElementById('map'))return;if(map){map.remove()}
- const tok=++RT,near=!!from&&L.latLng(from).distanceTo(L.latLng(c))>40;
- const M=map=L.map('map',{zoomControl:true,attributionControl:false,zoomSnap:.5,maxZoom:21}).setView(from||[26.8,30.0],from?(near?18:15):5);
- L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:21,maxNativeZoom:19}).addTo(M);
- L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',{maxZoom:21,maxNativeZoom:19,opacity:.8}).addTo(M);
- const live=()=>tok===RT&&map===M&&document.body.contains(M.getContainer());
- const guard=f=>(...a)=>{if(!live())return;try{f(...a)}catch(e){}};
-       let pinM=null;
-   const arrive=()=>{pinM=L.marker(c,{icon:TGT(),interactive:false}).addTo(M)};
-M.invalidateSize();
- if(!near){pinM=L.marker(c,{icon:PINI(),interactive:false}).addTo(M);setTimeout(guard(()=>{M.flyTo(c,FZ,{duration:3.4})}),350);return}
- const A=L.latLng(from),B=L.latLng(c);
- L.marker(A,{icon:L.divIcon({className:'',html:'<div class="pin"></div>',iconSize:[26,26],iconAnchor:[13,26]}),interactive:false}).addTo(M);
- const t00=Date.now();
- const draw=pts=>{
-  const n=pts.length,cum=[0];for(let i=1;i<n;i++)cum.push(cum[i-1]+pts[i-1].distanceTo(pts[i]));
-  const total=cum[n-1]||1,dur=Math.min(5000,Math.max(2200,1600+total/1000*7));
-  const gh=L.polyline(pts,{color:'#fff',weight:2,opacity:.5,dashArray:'3 9',interactive:false,className:'rt'}).addTo(M);
-  const glow=L.polyline([pts[0]],{color:'#e6bf5e',weight:11,opacity:.28,lineCap:'round',lineJoin:'round',interactive:false,className:'rt'}).addTo(M),
-        line=L.polyline([pts[0]],{color:'#e6bf5e',weight:4,opacity:1,lineCap:'round',lineJoin:'round',interactive:false,className:'rt'}).addTo(M),
-        head=L.marker(A,{icon:CARI(),interactive:false,zIndexOffset:900}).addTo(M),carEl=head.getElement().firstChild;let ang=null;
-   const bearing=(d)=>{let lo=0,hi=n-1;const tg=Math.min(total,d+Math.max(18,total*.01));while(hi-lo>1){const m=(lo+hi)>>1;if(cum[m]<=tg)lo=m;else hi=m}const z=M.getZoom(),pa=M.project(pts[Math.max(0,hi-3)],z),pb=M.project(pts[hi],z);if(Math.abs(pb.x-pa.x)+Math.abs(pb.y-pa.y)<.01)return ang;return Math.atan2(pb.x-pa.x,-(pb.y-pa.y))*180/Math.PI};
-  const t0=performance.now(),ez=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
-  (function step(now){if(!live())return;
-   try{const p=Math.min(1,(now-t0)/dur),d=ez(p)*total;let lo=0,hi=n-1;while(hi-lo>1){const m=(lo+hi)>>1;if(cum[m]<=d)lo=m;else hi=m}
-    const seg0=cum[hi]-cum[lo]||1,r=Math.min(1,Math.max(0,(d-cum[lo])/seg0)),a=pts[lo],b=pts[hi],cur=p>=1?pts[n-1]:L.latLng(a.lat+(b.lat-a.lat)*r,a.lng+(b.lng-a.lng)*r),seg=pts.slice(0,lo+1).concat([cur]);
-    glow.setLatLngs(seg);line.setLatLngs(seg);head.setLatLng(cur);
-     {const tb=bearing(d);if(tb!=null){if(ang==null)ang=tb;else{let df=((tb-ang+540)%360)-180;ang+=df*.2}carEl.style.transform='rotate('+ang.toFixed(1)+'deg)'}}
-    if(p<1){requestAnimationFrame(step);return}
-   }catch(e){}
-   setTimeout(guard(()=>{M.removeLayer(head);arrive();setTimeout(guard(()=>{let d=0;const clean=()=>{if(d)return;d=1;const rl=[gh,glow,line];rl.forEach(l=>{try{l.setStyle({opacity:0})}catch(e){}});setTimeout(()=>rl.forEach(l=>{try{M.removeLayer(l)}catch(e){}}),900)};M.once('moveend',clean);setTimeout(clean,3900);M.flyTo(c,FZ,{duration:3.4})}),420)}),120)})(t0)};
- roadPts(A,B).then(pts=>setTimeout(guard(()=>{
-  M.invalidateSize();M.flyToBounds(L.latLngBounds(pts),{padding:[70,70],maxZoom:16,duration:1.5});
-  setTimeout(guard(()=>draw(pts)),1700)}),Math.max(0,450-(Date.now()-t00))))}
+const TGT=c=>L.divIcon({className:'',html:'<div class="tgt'+(c?' '+c:'')+'"><i></i><i class="t2"></i><i class="t3"></i><b></b></div>',iconSize:[44,44],iconAnchor:[22,22]});
+function flyMap(c){if(!window.L||!document.getElementById('map'))return;if(map){map.remove()}
+  const tok=++RT;
+  const M=map=L.map('map',{zoomControl:true,attributionControl:false,zoomSnap:.5,maxZoom:21}).setView([26.8,30.0],5);
+  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:21,maxNativeZoom:19}).addTo(M);
+  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',{maxZoom:21,maxNativeZoom:19,opacity:.8}).addTo(M);
+  const live=()=>tok===RT&&map===M&&document.body.contains(M.getContainer());
+  M.invalidateSize();
+  L.marker(c,{icon:TGT(),interactive:false}).addTo(M);
+  setTimeout(()=>{if(!live())return;try{M.flyTo(c,FZ,{duration:3.4})}catch(e){}},350)}
 
 /* ---------- معاينة مكبرة منسدلة (لا تغطي الشهادة) ---------- */
 let ZZ=3.6;
